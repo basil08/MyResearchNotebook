@@ -215,6 +215,22 @@ export function byDateDesc(a: ResearchLog, b: ResearchLog): number {
   return (toDate(b.created_at)?.getTime() ?? 0) - (toDate(a.created_at)?.getTime() ?? 0);
 }
 
+/**
+ * The entry before this one, for `logs` sorted newest first.
+ *
+ * An unsaved entry is not in the list yet, so it is placed by its date.
+ */
+export function previousEntry(
+  logs: ResearchLog[],
+  self: Pick<ResearchLog, 'date'> & { id?: string }
+): ResearchLog | undefined {
+  const at = self.id ? logs.findIndex((log) => log.id === self.id) : -1;
+  if (at >= 0) return logs[at + 1];
+
+  const own = toDate(self.date)?.getTime() ?? Infinity;
+  return logs.find((log) => (toDate(log.date)?.getTime() ?? -Infinity) <= own);
+}
+
 export interface SummaryLine {
   field: LogField;
   label: string;

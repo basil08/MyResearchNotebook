@@ -6,7 +6,9 @@
  *
  *   <  900   one column
  *   >= 1180  rail | content
- *   >= 1500  rail | content | aside
+ *   >= 1380  rail | content | aside
+ *
+ * A screen can also pass a `sidePane`: a resizable pane from 900 up.
  *
  * The bar stays put and only the content region scrolls, so a long corpus
  * never pushes the actions off screen.
@@ -19,6 +21,7 @@ import { SearchOverlay, useSearchHotkey } from '@/components/search/search-overl
 import { Button, Icon, Row, Text } from '@/components/ui';
 import { useAuth } from '@/contexts/auth-context';
 import { useLayout, useTheme } from '@/hooks/use-theme';
+import { SidePane } from './side-pane';
 import { ThemeToggle } from './theme-toggle';
 
 export interface AppShellProps {
@@ -26,6 +29,8 @@ export interface AppShellProps {
   rail?: React.ReactNode;
   /** Right context pane, shown at xl and above. */
   aside?: React.ReactNode;
+  /** Resizable right pane, shown at md and above. */
+  sidePane?: React.ReactNode;
   /** Replaces the brand mark — e.g. a back control on the entry page. */
   barLeading?: React.ReactNode;
   /** Actions at the right of the bar, before the appearance and account controls. */
@@ -33,7 +38,7 @@ export interface AppShellProps {
   children: React.ReactNode;
 }
 
-export function AppShell({ rail, aside, barLeading, barActions, children }: AppShellProps) {
+export function AppShell({ rail, aside, sidePane, barLeading, barActions, children }: AppShellProps) {
   const t = useTheme();
   const l = useLayout();
   const router = useRouter();
@@ -160,6 +165,8 @@ export function AppShell({ rail, aside, barLeading, barActions, children }: AppS
             {aside}
           </View>
         )}
+
+        {!!sidePane && l.isMedium && <SidePane>{sidePane}</SidePane>}
       </View>
 
       {user && <SearchOverlay visible={searchOpen} onClose={() => setSearchOpen(false)} />}

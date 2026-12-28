@@ -15,11 +15,13 @@ import {
   type EntryDraft,
   type EntryMode,
 } from '@/components/entry/entry-document';
+import { ReferencePanel } from '@/components/entry/reference-panel';
 import { SaveStatus } from '@/components/entry/save-status';
 import { AppShell } from '@/components/shell/app-shell';
 import { Button, Row, Text } from '@/components/ui';
 import { useLogs } from '@/contexts/logs-context';
 import { useAutosave } from '@/hooks/use-autosave';
+import { useReference } from '@/hooks/use-reference';
 import { useLayout, useTheme } from '@/hooks/use-theme';
 import { showAlert, showSimpleAlert } from '@/utils/alert';
 import { formatEditedAt, formatEntryTime, formatRowDate } from '@/utils/entry';
@@ -34,6 +36,8 @@ export default function EntryScreen() {
   const log = getById(String(id));
   const [mode, setMode] = useState<EntryMode>(modeParam === 'write' ? 'write' : 'read');
   const [draft, setDraft] = useState<EntryDraft | null>(null);
+
+  const reference = useReference({ id: String(id), date: log?.date ?? '' });
 
   // Seed the draft once the log is available. Later cache updates must not
   // clobber what is currently being typed, so this only ever runs on arrival.
@@ -141,6 +145,9 @@ export default function EntryScreen() {
 
   return (
     <AppShell
+      sidePane={
+        reference.target && <ReferencePanel reference={reference} selfId={log.id} />
+      }
       barLeading={back}
       barActions={
         <Row gap="xs">
@@ -150,6 +157,18 @@ export default function EntryScreen() {
             error={autosave.error}
             onRetry={() => void autosave.flush()}
           />
+          {l.isMedium && (
+            <Button
+              variant={reference.target ? 'secondary' : 'ghost'}
+              size="sm"
+              icon="vertical-split"
+              label={l.isWide ? 'Refer back' : undefined}
+              onPress={reference.toggle}
+              accessibilityLabel={
+                reference.target ? 'Close side panel' : 'Refer to a previous entry'
+              }
+            />
+          )}
           <Button
             variant={mode === 'write' ? 'primary' : 'secondary'}
             size="sm"

@@ -542,6 +542,41 @@ delete, and a failed upload surfacing its reason inline.
 
 ---
 
+## ADR-020 — A past entry opens beside the editor, read-only
+**Date:** 2026-12-28 · **Status:** accepted
+
+The entry page can show another entry in a side pane while writing. It opens on
+the entry before the current one, with older/newer controls and a searchable
+picker. The pane's edge drags, and the width is remembered.
+
+Which entry is showing lives in the URL (`?ref=<id>`, or `ref=list` for the
+picker), so it survives a reload and a new entry moving to its own page.
+
+**Rejected:**
+- *An editable second entry* — two live editors make it easy to type into the
+  wrong day. "Open" goes to the entry's own page instead.
+- *An overlay below 900px* — there is no room for two columns, and covering the
+  editor defeats the purpose. The control is hidden there.
+
+**Cost:** the reference is not available on phones.
+
+---
+
+## ADR-021 — A new entry's first save does not change route
+**Date:** 2026-12-28 · **Status:** accepted · **Amends:** ADR-011
+
+`/entry/new` stays mounted after its first save and records the id in its own
+URL (`/entry/new?id=<id>`). It moves to `/entry/<id>` on switching to read mode,
+and a reload redirects there.
+
+**Why:** replacing the route on first save remounted the editor about a second
+into writing. Focus was lost, and so was anything typed during the save.
+
+**Cost:** until then the URL is the longer form, and Delete is only offered
+once the entry is on its own page.
+
+---
+
 ## Open items (not yet decided)
 
 - ~~**Timestamp migration**~~ — settled in ADR-013: new entries carry a local
