@@ -329,6 +329,11 @@ export const layout = {
   railWidth: 232,
   /** Right context/index pane (xl+). */
   asideWidth: 292,
+  /** Resizable side pane (md+): its starting width and the least it can be. */
+  sidePaneWidth: 440,
+  sidePaneMin: 300,
+  /** The side pane never squeezes the content beside it below this. */
+  contentMin: 420,
   /** Horizontal page gutter by breakpoint. */
   gutter: { xs: 16, sm: 20, md: 28, lg: 36, xl: 48 },
   /** Top chrome bar. */

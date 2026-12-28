@@ -47,6 +47,8 @@ installed build a *different app* that will not update in place. See
   navigate away or close the tab. The bar reports what the save is doing.
 - **Markdown everywhere.** Read mode renders it, write mode shows the source.
   Pasted URLs condense to numbered links.
+- **Refer back while you write.** Open a past entry beside the current one, from
+  900px up. Drag the edge to resize.
 - **A list you can scan.** Each entry shows one labelled line per filled field,
   grouped by month.
 - **An index of what you keep returning to** — the recurring themes, weighted,

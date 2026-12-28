@@ -112,6 +112,9 @@ animates longer than 280ms.
 | `measureWide` | 980 | scannable list/table cap |
 | `railWidth` | 232 | left nav rail (lg+) |
 | `asideWidth` | 292 | right context pane (xl+) |
+| `sidePaneWidth` | 440 | resizable side pane, starting width (md+) |
+| `sidePaneMin` | 300 | least the side pane can be dragged to |
+| `contentMin` | 420 | least the side pane leaves for content |
 | `gutter` | 16→48 | page gutter, per breakpoint |
 | `barHeight` | 48 | top chrome |
 | `touchTarget` | 44 | minimum hit area |
