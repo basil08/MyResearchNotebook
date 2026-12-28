@@ -1,7 +1,7 @@
-name: Deploy to Web
+name: Web build
 
-# This workflow builds and deploys the app to Netlify
-# You can modify this for other platforms (Vercel, GitHub Pages, etc.)
+# Checks that the web app builds. Netlify does the deploying, from its own
+# build with the real configuration (see netlify.toml).
 
 on:
   push:
@@ -30,60 +30,11 @@ jobs:
     - name: Build for web
       run: npm run build:web
       env:
-        GOOGLE_SHEET_DB_URL: ${{ secrets.GOOGLE_SHEET_DB_URL }}
-    
-    - name: Upload build artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: web-build
-        path: dist/
-        retention-days: 7
-
-  # Uncomment and configure for your deployment platform
-  
-  # deploy-netlify:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-  #   if: github.ref == 'refs/heads/main'
-  #   
-  #   steps:
-  #   - name: Download build artifact
-  #     uses: actions/download-artifact@v4
-  #     with:
-  #       name: web-build
-  #       path: dist/
-  #   
-  #   - name: Deploy to Netlify
-  #     uses: nwtgck/actions-netlify@v2
-  #     with:
-  #       publish-dir: './dist'
-  #       production-deploy: true
-  #       github-token: ${{ secrets.GITHUB_TOKEN }}
-  #     env:
-  #       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-  #       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-
-  # deploy-vercel:
-  #   needs: build
-  #   runs-on: ubuntu-latest
-  #   if: github.ref == 'refs/heads/main'
-  #   
-  #   steps:
-  #   - name: Checkout code
-  #     uses: actions/checkout@v4
-  #   
-  #   - name: Download build artifact
-  #     uses: actions/download-artifact@v4
-  #     with:
-  #       name: web-build
-  #       path: dist/
-  #   
-  #   - name: Deploy to Vercel
-  #     uses: amondnet/vercel-action@v25
-  #     with:
-  #       vercel-token: ${{ secrets.VERCEL_TOKEN }}
-  #       vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-  #       vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-  #       vercel-args: '--prod'
-  #       working-directory: ./dist
-
+        # Placeholders. Pre-rendering initialises Firebase, which refuses an
+        # empty key but does not contact the server. This build is never served.
+        EXPO_PUBLIC_FIREBASE_API_KEY: ci-placeholder
+        EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: ci-placeholder.firebaseapp.com
+        EXPO_PUBLIC_FIREBASE_PROJECT_ID: ci-placeholder
+        EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET: ci-placeholder.appspot.com
+        EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
+        EXPO_PUBLIC_FIREBASE_APP_ID: ci-placeholder
